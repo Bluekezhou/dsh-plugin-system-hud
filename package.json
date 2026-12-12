@@ -1,6 +1,7 @@
 {
-  "name": "@ponydev/dsh-system-hud",
-  "version": "0.2.2",
+  "name": "@local/dsh-plugin-system-hud",
+  "version": "0.2.3",
+  "private": true,
   "description": "DSH Web 插件：对话顶栏 / 输入框底部 / 侧栏底部显示本机 CPU、内存、磁盘、网络、I/O、温度，点开右侧「系统」详情",
   "keywords": [
     "dsh",
@@ -19,12 +20,12 @@
   "author": "Pony <205503242+jmaubay7@users.noreply.github.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PonyDevAI/dsh-system-hud.git"
+    "url": "git+https://github.com/Bluekezhou/dsh-plugin-system-hud.git"
   },
   "bugs": {
-    "url": "https://github.com/PonyDevAI/dsh-system-hud/issues"
+    "url": "https://github.com/Bluekezhou/dsh-plugin-system-hud/issues"
   },
-  "homepage": "https://github.com/PonyDevAI/dsh-system-hud#readme",
+  "homepage": "https://github.com/Bluekezhou/dsh-plugin-system-hud#readme",
   "type": "module",
   "files": [
     "lib",

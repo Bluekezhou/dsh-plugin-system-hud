@@ -339,11 +339,11 @@ window.fetch = async function (url, init) {
     window.__LAST_SAVE__ = body.payload || null
   } else if (endpoint === 'update-check') {
     value = {
-      name: '@ponydev/dsh-system-hud',
+      name: '@local/dsh-plugin-system-hud',
       current: '0.1.4',
       latest: '0.1.4',
       updateAvailable: false,
-      command: 'dsh plugin --profile web add @ponydev/dsh-system-hud@latest',
+      command: 'dsh plugin --profile web add @local/dsh-plugin-system-hud@latest',
       error: null
     }
   } else {

@@ -24,13 +24,13 @@ const eq = (name, actual, expected) => {
   console.error('FAIL  ' + name + '\n  expected ' + b + '\n  actual   ' + a)
 }
 
-// ---------- 包名：必须是 scoped 的 @ponydev/dsh-<slug>
-const scoped = /^@([a-z0-9-]+)\/(dsh-[a-z0-9-]+)$/.exec(pkg.name || '')
-ok('package.name 形如 @ponydev/dsh-<slug>', !!scoped, pkg.name)
+// ---------- 包名：必须是 scoped 的 @local/dsh-plugin-<slug>
+const scoped = /^@([a-z0-9-]+)\/(dsh-plugin-[a-z0-9-]+)$/.exec(pkg.name || '')
+ok('package.name 形如 @local/dsh-plugin-<slug>', !!scoped, pkg.name)
 const owner = scoped ? scoped[1] : ''
 const pkgSlug = scoped ? scoped[2] : ''
-const slug = pkgSlug.replace(/^dsh-/, '')
-eq('package.name scope', owner, 'ponydev')
+const slug = pkgSlug.replace(/^dsh-plugin-/, '')
+eq('package.name scope', owner, 'local')
 ok('slug 只含小写字母/数字/连字符', /^[a-z0-9-]+$/.test(slug), slug)
 
 // ---------- exports：Host 入口与 Client 入口

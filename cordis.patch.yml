@@ -1,6 +1,6 @@
 - insert:
     - id: system-hud
-      name: "@ponydev/dsh-system-hud"
+      name: "@local/dsh-plugin-system-hud"
       config:
         fastMs: 1000
         slowMs: 5000
