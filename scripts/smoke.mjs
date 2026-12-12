@@ -19,6 +19,7 @@ import {
   countCpuList,
   parseCgroupStatNumbers,
   composeLinuxMemory,
+  readCgroupMemoryFrom,
   parsePs,
   parseSysctl,
   parseThermalSysfs,
@@ -598,6 +599,34 @@ test('cgroup 内存口径：容器 used/limit/cache 与宿主总量分离', () =
   assert.equal(fallback.scope, 'host', '无 cgroup 回退宿主口径')
   assert.equal(fallback.usedBytes, 2 * 2 ** 30, '宿主 used = total - available')
   assert.equal(fallback.limitBytes, null, '宿主口径无 limit')
+})
+
+test('cgroup 缺失不能冒充零；v2、v1 和宿主机逐级回退', async () => {
+  const files = new Map([['memory.stat', 'file 123'], ['memory/memory.stat', 'cache 45']])
+  const sample = () => readCgroupMemoryFrom(path => files.get(path.slice('/sys/fs/cgroup/'.length)) ?? null)
+  const host = { totalBytes: 1000, availableBytes: 600, swapUsedBytes: 70 }
+  for (const bad of [null, '', '  ', 'broken', '-1']) {
+    files.set('memory.current', bad)
+    files.set('memory/memory.usage_in_bytes', bad)
+    const cg = await sample()
+    assert.equal(cg, null)
+    const mem = composeLinuxMemory(host, cg)
+    assert.equal(mem.usedBytes, 400)
+    assert.equal(mem.swapUsedBytes, 70)
+  }
+  files.set('memory/memory.usage_in_bytes', '90')
+  files.set('memory/memory.memsw.usage_in_bytes', '90')
+  assert.equal((await sample()).scope, 'cgroup-v1')
+  assert.equal((await sample()).swapUsedBytes, 0)
+  files.set('memory.current', '0')
+  files.set('memory.max', 'max')
+  const zero = await sample()
+  assert.equal(zero.scope, 'cgroup-v2')
+  assert.equal(zero.usedBytes, 0)
+  assert.equal(zero.limitBytes, null)
+  assert.equal(zero.swapUsedBytes, null)
+  files.set('memory.swap.current', '0')
+  assert.equal((await sample()).swapUsedBytes, 0)
 })
 
 // ── 执行 ──────────────────────────────────────────────────────────────────
