@@ -19,6 +19,12 @@
 
 > 截图由离线 harness `scripts/render-test.mjs` 用假数据（`Example Mac` / `Apple M2 Pro`）生成：`npm run test-ui`；来源登记见 [`docs/screenshots/MANIFEST.md`](docs/screenshots/MANIFEST.md)。不要提交真机 / 真实账户截图。
 
+## 资源保护（默认关闭）
+
+在「设置 → 系统 HUD」开启。保护覆盖同一 Host 的 DSH 工具调用；即使页面关闭也每秒采样，不影响已经运行的进程、手动终端或 `job_kill`。默认限制新 `bash`、`sudo`、子代理创建与 `workflow`，可另选 `grep` 和 `glob`。全部工具组关闭时只监测。
+
+默认 CPU ≥ 95% 持续 15 秒、内存 ≥ 95% 或 Linux 内存 PSI（full avg10）≥ 10% 时触发。各触发项须低于对应阈值 5 个百分点并稳定 10 秒才解除。Linux 内存取宿主可用内存折算占用率与有限额容器扣除文件缓存后的占用率中较高值，可能与 HUD 环形图不同。缺失或超过 3.5 秒未更新的指标不参与拦截。已拒绝的任务不会自动重放；本功能不能防止已有任务耗尽资源。
+
 ## 安装
 
 要求 DSH `0.3.0-rc.1`。

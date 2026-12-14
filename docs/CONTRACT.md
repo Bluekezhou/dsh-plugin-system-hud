@@ -24,6 +24,7 @@
 ```jsonc
 {
   "timestamp": 1761340800123,        // 本机时钟 ms
+  "guard": { "status": "off", "reasons": [], "denied": 0 }, // off | unavailable | normal | warning | blocked | recovering；reasons 为 cpu / memory / psi 数组；denied 为本次插件加载以来的拒绝次数
   "monotonicMs": 812341,             // 进程内单调时钟，用于差分
   "intervalMs": 1000,                // 快层周期
   "host": {
@@ -116,6 +117,7 @@
   },
   "unavailable": "hide",             // hide | dash | proxy
   "thresholds": { "warn": 60, "crit": 85, "tempC": 90 },
+  "guard": { "enabled": false, "cpu": 95, "memory": 95, "psi": true, "shell": true, "agents": true, "search": false },
   "units": "bytes",                  // bytes | bits
   "showTotals": true,
   "hoverDelayMs": 300,
@@ -127,6 +129,8 @@
 - 配置非法值（负数、未知键值）一律回退默认值，不抛错。
 
 ## 5. 采样分层（Host）
+
+资源保护独立于显示和闲置暂停。CPU 与内存阈值为 60–100%；CPU 连续 15 秒、内存达到阈值或 Linux memory full PSI avg10 ≥ 10% 时拒绝所选组的新调用。触发项低于阈值 5 个百分点并稳定 10 秒后恢复。shell 包括 bash/sudo，agents 包括子代理及 workflow，search 包括 grep/glob。采样过期不拦截。
 
 | 层 | 内容 | 周期 | 依据 |
 |---|---|---|---|

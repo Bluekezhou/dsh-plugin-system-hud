@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-plugin-system-hud",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "private": true,
   "description": "DSH Web 插件：对话顶栏 / 输入框底部 / 侧栏底部显示本机 CPU、内存、磁盘、网络、I/O、温度，点开右侧「系统」详情",
   "keywords": [
@@ -48,7 +48,7 @@
   },
   "scripts": {
     "check": "node --check lib/index.js && node --check lib/sample.js && node --check lib/metrics.js && node --check lib/client.js && node scripts/check-i18n.mjs && node scripts/verify-plugin.mjs && node scripts/check-privacy.mjs && node scripts/check-shots.mjs",
-    "smoke": "node scripts/smoke.mjs",
+    "smoke": "node scripts/smoke.mjs && node --test scripts/*.test.mjs",
     "check-i18n": "node scripts/check-i18n.mjs",
     "release-notes": "node scripts/release-notes.mjs",
     "test-ui": "node scripts/render-test.mjs",
