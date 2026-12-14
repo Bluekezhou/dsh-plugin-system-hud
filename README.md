@@ -21,7 +21,7 @@
 
 ## 安装
 
-要求 DSH `>=0.2.0-rc.2 <0.3.0`。
+要求 DSH `0.3.0-rc.1`。
 
 ```bash
 # CLI
@@ -79,7 +79,7 @@ Host 端 `update-check` 有 10 分钟缓存、8 秒超时，失败只写 `error`
 ## 安全
 
 - 只执行**写死白名单**的系统命令（`vm_stat` / `netstat -ibn` / `df -k` / `ioreg` / `sysctl` / `pmset -g therm` / `ps`），`execFile` 数组参数、2s 超时、1 MiB 输出上限、SIGKILL 兜底；绝不拼接 shell，绝不接受前端传入的命令/参数。
-- `/system-hud/*` 全部走 `connection.admit` 认证围栏，未认证 401。
+- `/system-hud/*` 由 WebServer 预认证；未认证返回 401，非 owner 返回 403。
 - 配置落盘 `$DSH_HOME/system-hud/config.json`（目录 0700 / 文件 0600，tmp+rename 原子写），不存任何凭据。
 - 快照不含用户名、绝对路径、环境变量；远端访问时 UI 显示「本机」。
 

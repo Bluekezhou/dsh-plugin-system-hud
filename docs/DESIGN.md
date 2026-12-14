@@ -12,7 +12,7 @@
 目录与脚本严格照 `dsh-phone` 的骨架（它是最新的完整范例）：
 
 ```
-lib/index.js            Host：/system-hud/* 路由 + connection.admit 认证围栏 + 采样调度
+lib/index.js            Host：/system-hud/* 路由 + WebServer 预认证和 owner 校验 + 采样调度
 lib/metrics/cpu.js      进程内 os.cpus() 差分（零子进程）
 lib/metrics/mem.js      vm_stat + sysctl 解析
 lib/metrics/disk.js     df -k（used+free 反算）+ ioreg IO 差分
@@ -33,7 +33,7 @@ README.md CHANGELOG.md CONTRIBUTING.md RELEASE.md LICENSE
 
 必须遵守的项目硬约定（从另外两个插件抄）：
 
-1. **不要用 `ctx.connection.rpc.handle()`**（web 组合下会失败）→ `ctx.webServer.register({kind:'prefix', path:'/system-hud'})` + `ctx.connection.admit(req)`，未认证 401。
+1. **不要用 `ctx.connection.rpc.handle()`**（web 组合下会失败）→ `ctx.webServer.register({kind:'prefix', path:'/system-hud',auth:'required'})` + 第三参数 owner 校验，未认证 401，非 owner 403。
 2. 子进程用 `execFile`（与 `dsh-phone` 同一先例）：命令 id 写死白名单、数组参数、2s 超时、1MB 输出上限、`killSignal:SIGKILL`；禁止 shell 拼接、禁止前端传参。
 3. 文案全走 i18n（zh/en 键一致，`check-i18n.mjs` 强制）；颜色只用 `--dsw-*` token。
 4. 不引入构建工具/打包器/运行时依赖，手写 ModuleLoader bundle。

@@ -4,7 +4,7 @@
 
 ## 1. 传输
 
-- 路由前缀 `system-hud`，由 Host 用 `ctx.webServer.register({ kind:'prefix', path:'/system-hud' })` 注册，每个请求第一行做 `ctx.connection.admit(req)` 认证围栏；未认证返回 `401`，被拒返回 `403`。
+- 路由前缀 `system-hud`，由 Host 用 `ctx.webServer.register({ kind:'prefix', path:'/system-hud', auth:'required' })` 注册，宿主预认证后，处理函数只接受第三参数中的 owner Peer；未认证返回 `401`，被拒返回 `403`。
 - Client 用相对路径请求：`fetch('system-hud/' + endpoint, { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ endpoint, payload }) })`。
 - 统一响应：成功 `{ ok: true, value: <any> }`；失败 `{ ok: false, error: { code, message } }`，HTTP 状态码 200（业务错误）或 4xx/5xx（协议错误）。
 - 只接受 `POST`（`GET` 一律 405，方便排查）。请求体上限 1 MiB。
